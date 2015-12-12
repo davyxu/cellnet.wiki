@@ -1,7 +1,3 @@
-cellnet当前主要开发环境是Windows, 所以工具、Shell相关都会以Windows为主
-后期会对Linux平台的开发环境进行支持
-
-对于Golang熟悉的童鞋可以非常简单的在其他平台上运行起来
 
 开发环境
 ====
@@ -16,3 +12,11 @@ go get github.com/BurntSushi/toml
 
 go get gopkg.in/mgo.v2
 
+测试运行
+====
+准备好的你的GOPATH
+
+git get https://github.com/davyxu/cellnet
+
+在cellnet目录下
+go test ./... github.com/davyxu/cellnet/test
