@@ -8,7 +8,7 @@ https://github.com/visualfc/liteide
 ====
 go get github.com/golang/protobuf/proto
 
-go get github.com/BurntSushi/toml
+go get github.com/davyxu/golog
 
 go get gopkg.in/mgo.v2
 
@@ -16,7 +16,7 @@ go get gopkg.in/mgo.v2
 ====
 准备好的你的GOPATH
 
-go get https://github.com/davyxu/cellnet
+go get github.com/davyxu/cellnet
 
 在cellnet目录下
 go test ./... github.com/davyxu/cellnet/test
