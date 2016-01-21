@@ -16,7 +16,7 @@ go get gopkg.in/mgo.v2
 ====
 准备好的你的GOPATH
 
-git get https://github.com/davyxu/cellnet
+go get https://github.com/davyxu/cellnet
 
 在cellnet目录下
 go test ./... github.com/davyxu/cellnet/test
