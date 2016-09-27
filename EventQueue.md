@@ -17,9 +17,14 @@ cellnet在util包里提供了将name映射为id的方法StringHashNoCase, 其实
 ===
 消费者中事件回调的注册是一个枯燥的过程, 意味着大量重复容易敲错的代码, 因此socket包提供了一些封装的方法来解决问题:
 ```go
-func RegisterSessionMessage(eq cellnet.EventQueue, msgIns interface{}, userHandler func(interface{}, cellnet.Session)) *cellnet.MessageMeta {
+func RegisterSessionMessage(eq cellnet.EventQueue, msgName string, userHandler func(interface{}, cellnet.Session)) *cellnet.MessageMeta {
 
-	msgMeta := cellnet.NewMessageMeta(msgIns)
+	msgMeta := cellnet.MessageMetaByName(msgName)
+
+	if msgMeta == nil {
+		log.Errorf("message register failed, %s", msgName)
+		return nil
+	}
 
 	eq.RegisterCallback(msgMeta.ID, func(data interface{}) {
 
@@ -28,11 +33,9 @@ func RegisterSessionMessage(eq cellnet.EventQueue, msgIns interface{}, userHandl
 			rawMsg, err := cellnet.ParsePacket(ev.Packet, msgMeta.Type)
 
 			if err != nil {
-				log.Errorln("[cellnet] unmarshaling error:\n", err)
+				log.Errorln("unmarshaling error:\n", err)
 				return
 			}
-
-			log.Debugf("#recv(%s) sid: %d %s(%d)|%s", ev.Ses.FromPeer().Name(), ev.Ses.ID(), msgMeta.Name, len(ev.Packet.Data), rawMsg.(proto.Message).String())
 
 			userHandler(rawMsg, ev.Ses)
 
@@ -42,6 +45,7 @@ func RegisterSessionMessage(eq cellnet.EventQueue, msgIns interface{}, userHandl
 
 	return msgMeta
 }
+
 
 ```
 
